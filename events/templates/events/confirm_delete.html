@@ -1,0 +1,24 @@
+{% extends "events/base.html" %}
+{% block page_title %}{{ title }} - EventFlow{% endblock %}
+{% block topbar_title %}{{ title }}{% endblock %}
+{% block breadcrumb %}manage / {{ title|lower }}{% endblock %}
+
+{% block content %}
+<div class="delete-card">
+    <div class="delete-icon">
+        <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    </div>
+    <h3>Confirm Deletion</h3>
+    <p>You are about to permanently delete <strong>"{{ object_name }}"</strong>.<br>This action cannot be undone.</p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-actions" style="border-top:1px solid rgba(239,68,68,0.12);padding-top:20px;margin-top:4px;">
+            <button type="submit" class="btn btn-danger">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                Yes, Delete
+            </button>
+            <a href="{% url back_url_name %}" class="btn btn-ghost">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

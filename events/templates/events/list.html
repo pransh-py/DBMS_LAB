@@ -1,0 +1,60 @@
+{% extends "events/base.html" %}
+{% block page_title %}{{ title }} - EventFlow{% endblock %}
+{% block topbar_title %}{{ title }}{% endblock %}
+{% block breadcrumb %}manage / {{ title|lower }}{% endblock %}
+
+{% block content %}
+<div class="card" style="animation: fadeSlideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;">
+    <div class="card-header">
+        <h3>All {{ title }}</h3>
+        <a href="{% url add_url_name %}" class="btn btn-primary btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add {{ title }}
+        </a>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                {% for h in headers %}<th>{{ h }}</th>{% endfor %}
+                <th style="text-align:right;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in rows %}
+            <tr>
+                {% for cell in row.cells %}
+                <td{% if forloop.first %} class="mono" style="color:var(--p-gold);font-weight:600;"{% endif %}{% if forloop.counter == 2 %} style="color:var(--p-text);font-weight:500;"{% endif %}>{{ cell }}</td>
+                {% endfor %}
+                <td style="text-align:right;">
+                    <div class="btn-group" style="justify-content:flex-end;">
+                        <a href="{% url edit_url_name row.pk %}" class="btn btn-warning btn-sm">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+                            Edit
+                        </a>
+                        <a href="{% url delete_url_name row.pk %}" class="btn btn-danger btn-sm">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                            Delete
+                        </a>
+                    </div>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="{{ headers|length|add:1 }}">
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
+                        <div>No records found</div>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% if rows %}
+<div style="text-align:right;font-size:11px;color:var(--p-text-muted);font-family:'JetBrains Mono',monospace;">
+    {{ rows|length }} record{{ rows|length|pluralize }} found
+</div>
+{% endif %}
+{% endblock %}

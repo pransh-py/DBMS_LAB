@@ -1,0 +1,2271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Event Registration and Management System - Project Report</title>
+    <style>
+        /* ── Base Styles ────────────────────────────────────────── */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 13pt;
+            line-height: 1.6;
+            color: #000;
+            background: #fff;
+            padding: 0;
+            margin: 0;
+        }
+
+        /* ── Page Container ─────────────────────────────────────── */
+        .page {
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 25mm 25mm 25mm 30mm;
+        }
+
+        /* ── Title Page ─────────────────────────────────────────── */
+        .title-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 40mm 25mm;
+        }
+
+        .title-page .university-name {
+            font-size: 22pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            color: #000;
+        }
+
+        .title-page .university-sub {
+            font-size: 13pt;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .title-page .logo-placeholder {
+            width: 100px;
+            height: 100px;
+            border: 2px solid #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px auto;
+            font-size: 10pt;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .title-page .report-label {
+            font-size: 14pt;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        .title-page .project-title {
+            font-size: 20pt;
+            font-weight: bold;
+            margin-bottom: 10px;
+            line-height: 1.3;
+            color: #000;
+        }
+
+        .title-page .project-subtitle {
+            font-size: 14pt;
+            color: #333;
+            margin-bottom: 40px;
+        }
+
+        .title-page .course-info {
+            font-size: 14pt;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .title-page .student-details {
+            font-size: 13pt;
+            margin-top: 30px;
+        }
+
+        .title-page .student-details table {
+            margin: 0 auto;
+            text-align: left;
+            border-collapse: collapse;
+        }
+
+        .title-page .student-details td {
+            padding: 4px 12px;
+            font-size: 13pt;
+        }
+
+        .title-page .student-details td:first-child {
+            font-weight: bold;
+            text-align: right;
+        }
+
+        .title-page .date-info {
+            font-size: 14pt;
+            font-weight: bold;
+            margin-top: 40px;
+        }
+
+        /* ── Headings ───────────────────────────────────────────── */
+        h1 {
+            font-size: 20pt;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #000;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            font-size: 16pt;
+            font-weight: bold;
+            margin-top: 25px;
+            margin-bottom: 12px;
+            color: #000;
+        }
+
+        h3 {
+            font-size: 14pt;
+            font-weight: bold;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            color: #000;
+        }
+
+        h4 {
+            font-size: 13pt;
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 8px;
+            color: #000;
+        }
+
+        /* ── Paragraphs ────────────────────────────────────────── */
+        p {
+            text-align: justify;
+            margin-bottom: 12px;
+            text-indent: 0;
+        }
+
+        /* ── Tables ─────────────────────────────────────────────── */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 11pt;
+        }
+
+        table, th, td {
+            border: 1px solid #000;
+        }
+
+        th {
+            background-color: #e8e8e8;
+            font-weight: bold;
+            padding: 8px 10px;
+            text-align: left;
+        }
+
+        td {
+            padding: 6px 10px;
+            vertical-align: top;
+        }
+
+        /* ── Code Blocks ────────────────────────────────────────── */
+        pre {
+            background: #f5f5f5;
+            border: 1px solid #ccc;
+            padding: 12px 15px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 9pt;
+            line-height: 1.4;
+            overflow-x: auto;
+            white-space: pre;
+            margin: 10px 0 15px 0;
+            page-break-inside: auto;
+        }
+
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 10pt;
+            background: #f0f0f0;
+            padding: 1px 4px;
+        }
+
+        /* ── Lists ──────────────────────────────────────────────── */
+        ul, ol {
+            margin: 8px 0 12px 30px;
+        }
+
+        li {
+            margin-bottom: 4px;
+            text-align: justify;
+        }
+
+        /* ── Table of Contents ──────────────────────────────────── */
+        .toc {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .toc li {
+            padding: 4px 0;
+            border-bottom: 1px dotted #999;
+        }
+
+        .toc li.toc-h2 {
+            padding-left: 0;
+            font-weight: bold;
+            font-size: 13pt;
+        }
+
+        .toc li.toc-h3 {
+            padding-left: 25px;
+            font-size: 12pt;
+        }
+
+        .toc a {
+            text-decoration: none;
+            color: #000;
+        }
+
+        /* ── Screenshots ────────────────────────────────────────── */
+        .screenshot-container {
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        .screenshot-container img {
+            max-width: 90%;
+            height: auto;
+            border: 1px solid #ccc;
+            box-shadow: 1px 1px 4px rgba(0,0,0,0.15);
+        }
+
+        .screenshot-caption {
+            font-size: 11pt;
+            font-style: italic;
+            text-align: center;
+            margin-top: 8px;
+            color: #333;
+        }
+
+        /* ── Inline Schema ──────────────────────────────────────── */
+        .schema-block {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 10pt;
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 10px 15px;
+            margin: 10px 0;
+            line-height: 1.5;
+        }
+
+        .schema-block .pk { font-weight: bold; text-decoration: underline; }
+        .schema-block .fk { font-style: italic; }
+
+        /* ── Horizontal Rule ────────────────────────────────────── */
+        hr {
+            border: none;
+            border-top: 1px solid #999;
+            margin: 20px 0;
+        }
+
+        /* ── Print Styles ───────────────────────────────────────── */
+        @media print {
+            body {
+                font-size: 12pt;
+                padding: 0;
+                margin: 0;
+            }
+
+            .page {
+                padding: 15mm 20mm 15mm 25mm;
+                max-width: none;
+            }
+
+            .title-page {
+                min-height: auto;
+                padding: 50mm 20mm;
+                page-break-after: always;
+            }
+
+            .page-break {
+                page-break-before: always;
+            }
+
+            .no-page-break {
+                page-break-inside: avoid;
+            }
+
+            pre {
+                font-size: 8pt;
+                page-break-inside: auto;
+                white-space: pre-wrap;
+                word-wrap: break-word;
+            }
+
+            table {
+                page-break-inside: auto;
+                font-size: 10pt;
+            }
+
+            tr {
+                page-break-inside: avoid;
+            }
+
+            .screenshot-container img {
+                max-width: 85%;
+                page-break-inside: avoid;
+            }
+
+            h2, h3 {
+                page-break-after: avoid;
+            }
+
+            .toc {
+                page-break-after: always;
+            }
+        }
+
+        .page-break {
+            page-break-before: always;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ================================================================== -->
+<!-- TITLE PAGE                                                         -->
+<!-- ================================================================== -->
+<div class="title-page">
+    <div class="university-name">Vellore Institute of Technology</div>
+    <div class="university-sub">VIT Chennai Campus</div>
+
+    <div class="logo-placeholder">VIT</div>
+
+    <div class="report-label">Project Report</div>
+
+    <div class="project-title">Student Event Registration and<br>Management System</div>
+    <div class="project-subtitle">Using Database Applications</div>
+
+    <div class="course-info">BCSE302L - Database Systems</div>
+
+    <div class="student-details">
+        <table>
+            <tr><td>Name</td><td>:</td><td>Praanesh</td></tr>
+            <tr><td>Register Number</td><td>:</td><td>24BCE1988</td></tr>
+            <tr><td>Course Code</td><td>:</td><td>BCSE302L</td></tr>
+            <tr><td>Course Title</td><td>:</td><td>Database Systems</td></tr>
+        </table>
+    </div>
+
+    <div class="date-info">April 2026</div>
+</div>
+
+
+<!-- ================================================================== -->
+<!-- TABLE OF CONTENTS                                                  -->
+<!-- ================================================================== -->
+<div class="page page-break">
+    <h1>Table of Contents</h1>
+
+    <ul class="toc">
+        <li class="toc-h2"><a href="#abstract">Abstract</a></li>
+        <li class="toc-h2"><a href="#sec1">1. Introduction</a></li>
+        <li class="toc-h3"><a href="#sec1-1">1.1 Problem Statement</a></li>
+        <li class="toc-h3"><a href="#sec1-2">1.2 Importance of DBMS</a></li>
+        <li class="toc-h3"><a href="#sec1-3">1.3 Scope of the Project</a></li>
+        <li class="toc-h2"><a href="#sec2">2. Existing Work</a></li>
+        <li class="toc-h3"><a href="#sec2-1">2.1 Manual / Paper-Based Systems</a></li>
+        <li class="toc-h3"><a href="#sec2-2">2.2 Spreadsheet-Based Systems</a></li>
+        <li class="toc-h3"><a href="#sec2-3">2.3 Centralized RDBMS Solutions</a></li>
+        <li class="toc-h3"><a href="#sec2-4">2.4 Online Event Portals</a></li>
+        <li class="toc-h3"><a href="#sec2-5">2.5 Academic Literature</a></li>
+        <li class="toc-h2"><a href="#sec3">3. Proposed Work / System</a></li>
+        <li class="toc-h3"><a href="#sec3-1">3.1 Objectives</a></li>
+        <li class="toc-h3"><a href="#sec3-2">3.2 Scope</a></li>
+        <li class="toc-h3"><a href="#sec3-3">3.3 Key Design Decisions</a></li>
+        <li class="toc-h2"><a href="#sec4">4. System Design / Architecture</a></li>
+        <li class="toc-h3"><a href="#sec4-1">4.1 ER Diagram</a></li>
+        <li class="toc-h3"><a href="#sec4-2">4.2 Relational Schema</a></li>
+        <li class="toc-h3"><a href="#sec4-3">4.3 Normalization</a></li>
+        <li class="toc-h3"><a href="#sec4-4">4.4 Application Architecture (MVT Pattern)</a></li>
+        <li class="toc-h2"><a href="#sec5">5. Technology Stack</a></li>
+        <li class="toc-h2"><a href="#sec6">6. Working Modules</a></li>
+        <li class="toc-h3"><a href="#sec6-1">6.1 Dashboard Module</a></li>
+        <li class="toc-h3"><a href="#sec6-2">6.2 Students Module</a></li>
+        <li class="toc-h3"><a href="#sec6-3">6.3 Organizers Module</a></li>
+        <li class="toc-h3"><a href="#sec6-4">6.4 Event Categories Module</a></li>
+        <li class="toc-h3"><a href="#sec6-5">6.5 Events Module</a></li>
+        <li class="toc-h3"><a href="#sec6-6">6.6 Registrations Module</a></li>
+        <li class="toc-h3"><a href="#sec6-7">6.7 Attendance Module</a></li>
+        <li class="toc-h3"><a href="#sec6-8">6.8 Payments Module</a></li>
+        <li class="toc-h3"><a href="#sec6-9">6.9 Certificates Module</a></li>
+        <li class="toc-h2"><a href="#sec7">7. Screenshots of Output</a></li>
+        <li class="toc-h3"><a href="#sec7-1">7.1 Dashboard</a></li>
+        <li class="toc-h3"><a href="#sec7-2">7.2 Student List</a></li>
+        <li class="toc-h3"><a href="#sec7-3">7.3 Add Student Form</a></li>
+        <li class="toc-h3"><a href="#sec7-4">7.4 Event List</a></li>
+        <li class="toc-h3"><a href="#sec7-5">7.5 Add Event Form</a></li>
+        <li class="toc-h3"><a href="#sec7-6">7.6 Category List</a></li>
+        <li class="toc-h3"><a href="#sec7-7">7.7 Organizer List</a></li>
+        <li class="toc-h3"><a href="#sec7-8">7.8 Registration List</a></li>
+        <li class="toc-h3"><a href="#sec7-9">7.9 Attendance List</a></li>
+        <li class="toc-h3"><a href="#sec7-10">7.10 Payment List</a></li>
+        <li class="toc-h3"><a href="#sec7-11">7.11 Certificate List</a></li>
+        <li class="toc-h3"><a href="#sec7-12">7.12 Delete Confirmation</a></li>
+        <li class="toc-h2"><a href="#sec8">8. Conclusion</a></li>
+        <li class="toc-h2"><a href="#sec9">9. References</a></li>
+        <li class="toc-h2"><a href="#sec10">10. Complete Implementation</a></li>
+        <li class="toc-h3"><a href="#sec10-1">10.1 models.py</a></li>
+        <li class="toc-h3"><a href="#sec10-2">10.2 forms.py</a></li>
+        <li class="toc-h3"><a href="#sec10-3">10.3 views.py</a></li>
+        <li class="toc-h3"><a href="#sec10-4">10.4 urls.py</a></li>
+        <li class="toc-h3"><a href="#sec10-5">10.5 SQL Schema (schema.sql)</a></li>
+    </ul>
+</div>
+
+
+<!-- ================================================================== -->
+<!-- ABSTRACT                                                           -->
+<!-- ================================================================== -->
+<div class="page page-break" id="abstract">
+    <h1>Abstract</h1>
+
+    <p>
+        This project presents the design and implementation of a <strong>Student Event Registration and Management System</strong>, a web-based database application developed to automate and streamline the process of organizing, registering for, and managing institutional events within an academic environment. The system is modeled around <strong>eight core entities</strong> &mdash; Student, Organizer, Event_Category, Event, Registration, Attendance, Payment, and Certificate &mdash; and their interrelationships, which collectively capture the complete lifecycle of event management. The database design follows a rigorous approach starting from Entity-Relationship (ER) modeling, mapping to a relational schema, and normalization up to Boyce-Codd Normal Form (BCNF) to ensure minimal redundancy and maximal data integrity. The application is implemented using the <strong>Django web framework</strong> (Python) with <strong>SQLite</strong> as the back-end database, leveraging Django's Object-Relational Mapper (ORM) for seamless database interaction. The system provides full <strong>CRUD (Create, Read, Update, Delete)</strong> operations for all eight entities through a clean, browser-based interface, complemented by a centralized <strong>dashboard</strong> that displays real-time summary statistics. A total of 33 URL endpoints power the application, including 32 entity-specific routes (4 per entity) and 1 dashboard route. This project demonstrates the practical application of core database concepts &mdash; ER modeling, relational schema design, normalization, referential integrity, and SQL &mdash; within a functional, full-stack web application.
+    </p>
+</div>
+
+
+<!-- ================================================================== -->
+<!-- 1. INTRODUCTION                                                    -->
+<!-- ================================================================== -->
+<div class="page page-break" id="sec1">
+    <h1>1. Introduction</h1>
+
+    <h2 id="sec1-1">1.1 Problem Statement</h2>
+    <p>
+        Educational institutions regularly conduct a wide range of events, including technical workshops, cultural festivals, sports tournaments, hackathons, and seminars. Managing these events involves coordinating multiple stakeholders &mdash; students, organizers, committees &mdash; and tracking numerous data points such as registrations, attendance, fee payments, and certificate issuance. Traditionally, this process has relied on manual, paper-based methods or fragmented spreadsheets, leading to significant inefficiencies: data duplication, loss of records, difficulty in generating reports, lack of real-time visibility, and an absence of referential integrity guarantees.
+    </p>
+    <p>
+        Consider a scenario where a university hosts over fifty events per semester. Without a centralized system, each organizing body maintains its own records, leading to inconsistencies in student data, duplicate registrations, missed payments, and delayed certificate distribution. The absence of a structured database means that simple queries &mdash; such as "How many students from the CSE department attended technical events this semester?" &mdash; become time-consuming manual efforts.
+    </p>
+
+    <h2 id="sec1-2">1.2 Importance of DBMS</h2>
+    <p>
+        A Database Management System (DBMS) addresses these challenges by providing a structured, centralized, and reliable mechanism for data storage, retrieval, and manipulation. As Elmasri and Navathe [1] emphasize, the fundamental advantages of a DBMS over file-based systems include: controlling redundancy through normalization, enforcing integrity constraints (primary keys, foreign keys, domain constraints), providing concurrent access, ensuring data consistency through transaction management, and supporting efficient querying through SQL. By applying these principles to the domain of event management, this project transforms a chaotic, error-prone manual process into a reliable, queryable, and maintainable database-driven application.
+    </p>
+
+    <h2 id="sec1-3">1.3 Scope of the Project</h2>
+    <p>
+        This project encompasses the complete database design and application development lifecycle for a Student Event Registration and Management System. The specific scope includes:
+    </p>
+    <ul>
+        <li><strong>8 Entities:</strong> Student, Organizer, Event_Category, Event, Registration, Attendance, Payment, and Certificate.</li>
+        <li><strong>8 Relationships:</strong> Covering one-to-many (1:N) and one-to-one (1:1) cardinalities with both total and partial participation constraints.</li>
+        <li><strong>ER Modeling:</strong> Complete Entity-Relationship diagram with attributes, keys, cardinalities, and participation constraints.</li>
+        <li><strong>Relational Schema:</strong> Mapping from ER model to 8 normalized relations with primary key and foreign key specifications.</li>
+        <li><strong>Normalization:</strong> Verification that all relations satisfy 1NF, 2NF, 3NF, and BCNF.</li>
+        <li><strong>Web Application:</strong> A full-stack Django application providing CRUD operations for all entities, with a centralized dashboard for summary statistics.</li>
+        <li><strong>33 URL Endpoints:</strong> 1 dashboard route + 32 entity routes (4 CRUD endpoints per entity across 8 entities).</li>
+        <li><strong>Technology Stack:</strong> Django 4.2, Python 3.x, SQLite, Django ORM, HTML5, CSS3, JavaScript.</li>
+    </ul>
+</div>
+
+
+<!-- ================================================================== -->
+<!-- 2. EXISTING WORK                                                   -->
+<!-- ================================================================== -->
+<div class="page page-break" id="sec2">
+    <h1>2. Existing Work</h1>
+
+    <p>
+        Before designing the proposed system, it is important to survey existing approaches to event management in educational institutions and identify their limitations. This section examines five categories of existing solutions.
+    </p>
+
+    <h2 id="sec2-1">2.1 Manual / Paper-Based Systems</h2>
+    <p>
+        The most rudimentary approach to event management involves physical registration forms, attendance sheets, and handwritten receipt books. While simple to set up, paper-based systems suffer from critical drawbacks: records are easily lost or damaged, searching and filtering data is impractical, generating aggregate reports (e.g., total revenue per event) requires manual computation, and there is no mechanism to enforce data integrity (e.g., preventing a student from registering twice for the same event). Data redundancy is rampant, as the same student's details may be recorded on dozens of separate forms throughout a semester.
+    </p>
+
+    <h2 id="sec2-2">2.2 Spreadsheet-Based Systems</h2>
+    <p>
+        A common incremental improvement over paper is the use of spreadsheet applications such as Microsoft Excel or Google Sheets. Spreadsheets allow basic sorting, filtering, and formula-based calculations. However, they lack fundamental database features: there is no concept of primary keys or foreign keys, referential integrity cannot be enforced, concurrent multi-user editing is error-prone, and as the volume of data grows, spreadsheets become unwieldy and slow. Moreover, relationships between entities (e.g., linking a registration to both a student and an event) must be maintained manually through ad-hoc naming conventions rather than formal constraints.
+    </p>
+
+    <h2 id="sec2-3">2.3 Centralized RDBMS Solutions</h2>
+    <p>
+        Some institutions deploy centralized relational database systems (using MySQL, PostgreSQL, or Oracle) managed by IT departments. These systems properly leverage SQL, normalization, and integrity constraints. However, they often require dedicated database administrators, lack user-friendly front-end interfaces for non-technical staff, and may not be tailored to the specific workflows of event management. The query interface is typically limited to SQL command-line tools or generic database administration panels, making them inaccessible to event organizers who lack SQL knowledge.
+    </p>
+
+    <h2 id="sec2-4">2.4 Online Event Portals</h2>
+    <p>
+        Commercial platforms such as Eventbrite, Meetup, and Townscript provide feature-rich online event management solutions with registration, ticketing, and payment processing. While these platforms are polished and scalable, they present several drawbacks for academic use: they are designed for public events rather than institutional workflows, they charge service fees, they do not integrate with university-specific data (student IDs, departments, academic years), and they do not provide the level of database-level customization needed for academic exercises. Additionally, they do not expose the underlying relational design, making them unsuitable for learning database concepts.
+    </p>
+
+    <h2 id="sec2-5">2.5 Academic Literature</h2>
+    <p>
+        Database systems textbooks, particularly Elmasri and Navathe's <em>Fundamentals of Database Systems</em> [1], provide comprehensive coverage of ER modeling, relational schema design, normalization theory, and SQL. Academic projects in this domain typically involve designing a database schema for a specific domain and implementing it using a web framework. The approach adopted in this project aligns with the pedagogical methodology recommended in database systems courses: starting with requirements analysis, progressing through conceptual design (ER model), logical design (relational schema), normalization verification, and finally physical implementation with a web-based front end.
+    </p>
+    <p>
+        The proposed system addresses the limitations of all the above approaches by combining a rigorously designed relational database (with proper normalization and integrity constraints) with an intuitive, web-based user interface built using the Django framework, thereby providing both database correctness and usability.
+    </p>
+</div>
+
+
+<!-- ================================================================== -->
+<!-- 3. PROPOSED WORK / SYSTEM                                          -->
+<!-- ================================================================== -->
+<div class="page page-break" id="sec3">
+    <h1>3. Proposed Work / System</h1>
+
+    <h2 id="sec3-1">3.1 Objectives</h2>
+    <p>The primary objectives of this project are:</p>
+    <ol>
+        <li>To design a comprehensive Entity-Relationship (ER) model capturing the data requirements of a student event registration and management system.</li>
+        <li>To map the ER model to a well-defined relational schema with appropriate primary keys, foreign keys, and domain constraints.</li>
+        <li>To verify that all relations are normalized up to Boyce-Codd Normal Form (BCNF), ensuring minimal redundancy and eliminating update anomalies.</li>
+        <li>To implement the database schema using SQLite, leveraging Django's ORM for schema definition and migration.</li>
+        <li>To develop a web-based application providing full CRUD (Create, Read, Update, Delete) operations for all eight entities.</li>
+        <li>To build a centralized dashboard that provides real-time summary statistics across all entities.</li>
+        <li>To enforce referential integrity through foreign key constraints with appropriate ON DELETE behaviors (CASCADE and SET NULL).</li>
+        <li>To demonstrate the practical application of database systems concepts covered in BCSE302L.</li>
+    </ol>
+
+    <h2 id="sec3-2">3.2 Scope</h2>
+    <p>The system encompasses eight entities, each corresponding to a table in the relational database:</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>S.No.</th>
+                <th>Entity</th>
+                <th>Table Name</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>Student</td>
+                <td><code>student</code></td>
+                <td>Stores student information including name, email, phone, department, and academic year.</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Organizer</td>
+                <td><code>organizer</code></td>
+                <td>Stores details of clubs, committees, or bodies organizing events.</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>Event Category</td>
+                <td><code>event_category</code></td>
+                <td>Classifies events into categories such as Technical, Cultural, Sports, and Workshop.</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>Event</td>
+                <td><code>event</code></td>
+                <td>Stores event details including name, date, venue, fee, and references to category and organizer.</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>Registration</td>
+                <td><code>registration</code></td>
+                <td>Records student registrations for events, with date and status (Confirmed, Pending, Cancelled).</td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td>Attendance</td>
+                <td><code>attendance</code></td>
+                <td>Tracks attendance (Present/Absent) for each registration, linked via a 1:1 relationship.</td>
+            </tr>
+            <tr>
+                <td>7</td>
+                <td>Payment</td>
+                <td><code>payment</code></td>
+                <td>Records payment details (date, amount, mode) for event registrations, linked via a 1:1 relationship.</td>
+            </tr>
+            <tr>
+                <td>8</td>
+                <td>Certificate</td>
+                <td><code>certificate</code></td>
+                <td>Tracks certificate issuance for students who participated in events.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2 id="sec3-3">3.3 Key Design Decisions</h2>
+    <ol>
+        <li><strong>Separate Attendance and Payment entities:</strong> Rather than embedding attendance and payment as attributes within Registration, they are modeled as separate entities with 1:1 relationships. This allows independent tracking and avoids NULL-heavy columns in the Registration table (not every registration results in a payment or attendance record).</li>
+        <li><strong>Certificate linked to both Student and Event:</strong> The Certificate entity references both Student and Event directly (rather than through Registration) to allow flexibility &mdash; certificates may be issued to participants who were invited speakers or special guests, not necessarily registered attendees.</li>
+        <li><strong>ON DELETE CASCADE vs. SET NULL:</strong> Foreign keys from Registration to Student/Event use CASCADE (deleting a student removes their registrations), while foreign keys from Event to Category/Organizer use SET NULL (deleting a category does not delete associated events; instead, the reference is set to NULL).</li>
+        <li><strong>Auto-incrementing surrogate keys:</strong> All entities use auto-incrementing integer primary keys (e.g., <code>student_id</code>, <code>event_id</code>) rather than natural keys, ensuring uniqueness and simplifying joins.</li>
+        <li><strong>Django ORM for schema management:</strong> Rather than writing raw DDL, the schema is defined through Django model classes and managed via Django's migration system, ensuring consistency between the application code and database schema.</li>
+    </ol>
+</div>
+
+
+<!-- ================================================================== -->
+<!-- 4. SYSTEM DESIGN / ARCHITECTURE                                    -->
+<!-- ================================================================== -->
+<div class="page page-break" id="sec4">
+    <h1>4. System Design / Architecture</h1>
+
+    <h2 id="sec4-1">4.1 ER Diagram</h2>
+    <p>
+        The Entity-Relationship (ER) diagram for the Student Event Registration and Management System was designed as part of the DA1 assessment. The diagram captures eight entities, their attributes (with primary keys underlined), and eight relationships with cardinality and participation constraints.
+    </p>
+    <p>
+        The following table summarizes the relationships in the ER model:
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>S.No.</th>
+                <th>Relationship</th>
+                <th>Entity 1</th>
+                <th>Entity 2</th>
+                <th>Cardinality</th>
+                <th>Participation</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>Registers_For</td>
+                <td>Student</td>
+                <td>Registration</td>
+                <td>1 : N</td>
+                <td>Total on Registration</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Has_Registration</td>
+                <td>Event</td>
+                <td>Registration</td>
+                <td>1 : N</td>
+                <td>Total on Registration</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>Belongs_To</td>
+                <td>Event_Category</td>
+                <td>Event</td>
+                <td>1 : N</td>
+                <td>Total on Event</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>Organizes</td>
+                <td>Organizer</td>
+                <td>Event</td>
+                <td>1 : N</td>
+                <td>Total on Event</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>Marks_Attendance</td>
+                <td>Registration</td>
+                <td>Attendance</td>
+                <td>1 : 1</td>
+                <td>Total on Attendance</td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td>Makes_Payment</td>
+                <td>Registration</td>
+                <td>Payment</td>
+                <td>1 : 1</td>
+                <td>Partial on Registration</td>
+            </tr>
+            <tr>
+                <td>7</td>
+                <td>Receives_Certificate</td>
+                <td>Student</td>
+                <td>Certificate</td>
+                <td>1 : N</td>
+                <td>Partial on Student</td>
+            </tr>
+            <tr>
+                <td>8</td>
+                <td>Issued_For</td>
+                <td>Event</td>
+                <td>Certificate</td>
+                <td>1 : N</td>
+                <td>Total on Certificate</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2 id="sec4-2">4.2 Relational Schema</h2>
+    <p>
+        The ER model is mapped to the following eight relations. Primary key attributes are <u>underlined</u>, and foreign keys are annotated with their referenced relations.
+    </p>
+
+    <div class="schema-block">
+        <p><strong>1. STUDENT</strong>(<span class="pk"><u>student_id</u></span>, name, email, phone, department, year)</p>
+        <p><strong>2. ORGANIZER</strong>(<span class="pk"><u>organizer_id</u></span>, organizer_name, phone, email)</p>
+        <p><strong>3. EVENT_CATEGORY</strong>(<span class="pk"><u>category_id</u></span>, category_name)</p>
+        <p><strong>4. EVENT</strong>(<span class="pk"><u>event_id</u></span>, event_name, event_date, venue, event_fee, <span class="fk">category_id [FK &rarr; Event_Category]</span>, <span class="fk">organizer_id [FK &rarr; Organizer]</span>)</p>
+        <p><strong>5. REGISTRATION</strong>(<span class="pk"><u>registration_id</u></span>, registration_date, status, <span class="fk">student_id [FK &rarr; Student]</span>, <span class="fk">event_id [FK &rarr; Event]</span>)</p>
+        <p><strong>6. ATTENDANCE</strong>(<span class="pk"><u>attendance_id</u></span>, attendance_status, <span class="fk">registration_id [FK &rarr; Registration, UNIQUE]</span>)</p>
+        <p><strong>7. PAYMENT</strong>(<span class="pk"><u>payment_id</u></span>, payment_date, amount, payment_mode, <span class="fk">registration_id [FK &rarr; Registration, UNIQUE]</span>)</p>
+        <p><strong>8. CERTIFICATE</strong>(<span class="pk"><u>certificate_id</u></span>, issue_date, <span class="fk">student_id [FK &rarr; Student]</span>, <span class="fk">event_id [FK &rarr; Event]</span>)</p>
+    </div>
+
+    <h2 id="sec4-3">4.3 Normalization</h2>
+    <p>
+        All eight relations have been verified to satisfy normalization requirements up to Boyce-Codd Normal Form (BCNF). The following table summarizes the normalization status:
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Relation</th>
+                <th>1NF</th>
+                <th>2NF</th>
+                <th>3NF</th>
+                <th>BCNF</th>
+                <th>Justification</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>STUDENT</td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td>All attributes are atomic; single candidate key (student_id); no partial or transitive dependencies.</td>
+            </tr>
+            <tr>
+                <td>ORGANIZER</td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td>All attributes are atomic; single candidate key (organizer_id); no partial or transitive dependencies.</td>
+            </tr>
+            <tr>
+                <td>EVENT_CATEGORY</td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td>Minimal relation with two attributes; trivially satisfies all normal forms.</td>
+            </tr>
+            <tr>
+                <td>EVENT</td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td>All non-key attributes depend solely on event_id; category_id and organizer_id are foreign keys, not transitive dependencies.</td>
+            </tr>
+            <tr>
+                <td>REGISTRATION</td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td>Single candidate key (registration_id); all attributes functionally depend on the primary key alone.</td>
+            </tr>
+            <tr>
+                <td>ATTENDANCE</td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td>Two candidate keys (attendance_id, registration_id); each determines all attributes; BCNF satisfied.</td>
+            </tr>
+            <tr>
+                <td>PAYMENT</td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td>Two candidate keys (payment_id, registration_id); all non-key attributes depend on each candidate key; BCNF satisfied.</td>
+            </tr>
+            <tr>
+                <td>CERTIFICATE</td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td>Single candidate key (certificate_id); no partial or transitive dependencies.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2 id="sec4-4">4.4 Application Architecture (MVT Pattern)</h2>
+    <p>
+        The application follows Django's <strong>Model-View-Template (MVT)</strong> architectural pattern, which is Django's interpretation of the classic Model-View-Controller (MVC) pattern:
+    </p>
+    <ul>
+        <li><strong>Model (models.py):</strong> Defines the eight database entities as Python classes using Django's ORM. Each model class maps to a database table, with class attributes mapping to table columns. Django automatically generates the underlying SQL DDL through its migration system.</li>
+        <li><strong>View (views.py):</strong> Contains the business logic for handling HTTP requests. Each entity has four view functions (list, add, edit, delete) plus a shared dashboard view, totaling 33 view functions. Views interact with models through Django's ORM and pass data to templates for rendering.</li>
+        <li><strong>Template (HTML files):</strong> Presentation layer using Django's template language. The application uses reusable base templates (<code>list.html</code>, <code>form.html</code>, <code>confirm_delete.html</code>) that dynamically adapt to each entity, minimizing code duplication.</li>
+    </ul>
+    <p>
+        The <strong>URL dispatcher (urls.py)</strong> maps incoming HTTP requests to the appropriate view function. The <strong>forms layer (forms.py)</strong> provides ModelForm classes that handle form rendering, input validation, and data binding between HTML forms and database models.
+    </p>
+</div>
+
+
+<!-- ================================================================== -->
+<!-- 5. TECHNOLOGY STACK                                                 -->
+<!-- ================================================================== -->
+<div class="page page-break" id="sec5">
+    <h1>5. Technology Stack</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Component</th>
+                <th>Technology</th>
+                <th>Version</th>
+                <th>Purpose</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Web Framework</td>
+                <td>Django</td>
+                <td>4.2</td>
+                <td>Full-stack web framework providing URL routing, ORM, template engine, form handling, and admin interface.</td>
+            </tr>
+            <tr>
+                <td>Programming Language</td>
+                <td>Python</td>
+                <td>3.x</td>
+                <td>Back-end programming language for view logic, model definitions, and form processing.</td>
+            </tr>
+            <tr>
+                <td>Database</td>
+                <td>SQLite</td>
+                <td>3.x</td>
+                <td>Lightweight, file-based relational database engine. Zero-configuration, ideal for development and academic projects.</td>
+            </tr>
+            <tr>
+                <td>ORM</td>
+                <td>Django ORM</td>
+                <td>&mdash;</td>
+                <td>Object-Relational Mapper that translates Python model classes to SQL tables and provides a Pythonic query API.</td>
+            </tr>
+            <tr>
+                <td>Front-End Markup</td>
+                <td>HTML5</td>
+                <td>5</td>
+                <td>Semantic markup for structuring the web interface.</td>
+            </tr>
+            <tr>
+                <td>Styling</td>
+                <td>CSS3</td>
+                <td>3</td>
+                <td>Cascading Style Sheets for layout, typography, and responsive design of the web interface.</td>
+            </tr>
+            <tr>
+                <td>Client-Side Scripting</td>
+                <td>JavaScript</td>
+                <td>ES6+</td>
+                <td>Client-side interactivity, form validation, and dynamic UI updates.</td>
+            </tr>
+            <tr>
+                <td>Template Engine</td>
+                <td>Django Templates</td>
+                <td>&mdash;</td>
+                <td>Server-side rendering with template inheritance, filters, and tags.</td>
+            </tr>
+            <tr>
+                <td>Schema Migration</td>
+                <td>Django Migrations</td>
+                <td>&mdash;</td>
+                <td>Version-controlled database schema evolution and migration management.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+
+<!-- ================================================================== -->
+<!-- 6. WORKING MODULES                                                 -->
+<!-- ================================================================== -->
+<div class="page page-break" id="sec6">
+    <h1>6. Working Modules</h1>
+
+    <p>
+        The application consists of 9 functional modules: 1 dashboard module and 8 entity-specific CRUD modules. Each entity module provides 4 URL endpoints for listing, adding, editing, and deleting records, resulting in a total of <strong>33 URL endpoints</strong> (1 + 32). All modules are accessible through a consistent, responsive web interface.
+    </p>
+
+    <!-- 6.1 Dashboard -->
+    <h2 id="sec6-1">6.1 Dashboard Module</h2>
+    <p>
+        The dashboard serves as the application's landing page and provides a centralized overview of the entire system.
+    </p>
+    <table>
+        <tr><th>URL Pattern</th><td><code>/</code></td></tr>
+        <tr><th>View Function</th><td><code>dashboard(request)</code></td></tr>
+        <tr><th>Template</th><td><code>events/dashboard.html</code></td></tr>
+    </table>
+    <p><strong>Features:</strong></p>
+    <ul>
+        <li>Displays real-time record counts for all 8 entities (Students, Events, Categories, Organizers, Registrations, Attendance, Payments, Certificates).</li>
+        <li>Shows the 5 most recent events with category and organizer details (using <code>select_related</code> for optimized queries).</li>
+        <li>Shows the 5 most recent registrations with student and event details.</li>
+        <li>Provides navigation links to all entity modules.</li>
+    </ul>
+
+    <!-- 6.2 Students -->
+    <h2 id="sec6-2">6.2 Students Module</h2>
+    <p>Manages student records with fields: student_id, name, email, phone, department, and year.</p>
+    <table>
+        <thead>
+            <tr><th>Operation</th><th>URL Pattern</th><th>View Function</th><th>URL Name</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>List</td><td><code>/students/</code></td><td><code>student_list</code></td><td><code>student_list</code></td></tr>
+            <tr><td>Add</td><td><code>/students/add/</code></td><td><code>student_add</code></td><td><code>student_add</code></td></tr>
+            <tr><td>Edit</td><td><code>/students/&lt;int:pk&gt;/edit/</code></td><td><code>student_edit</code></td><td><code>student_edit</code></td></tr>
+            <tr><td>Delete</td><td><code>/students/&lt;int:pk&gt;/delete/</code></td><td><code>student_delete</code></td><td><code>student_delete</code></td></tr>
+        </tbody>
+    </table>
+    <p>The list view displays all students in a tabular format ordered by student_id, with columns for ID, Name, Email, Phone, Department, and Year. Each row includes Edit and Delete action buttons.</p>
+
+    <!-- 6.3 Organizers -->
+    <h2 id="sec6-3">6.3 Organizers Module</h2>
+    <p>Manages organizer records (clubs, committees, societies) with fields: organizer_id, organizer_name, phone, and email.</p>
+    <table>
+        <thead>
+            <tr><th>Operation</th><th>URL Pattern</th><th>View Function</th><th>URL Name</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>List</td><td><code>/organizers/</code></td><td><code>organizer_list</code></td><td><code>organizer_list</code></td></tr>
+            <tr><td>Add</td><td><code>/organizers/add/</code></td><td><code>organizer_add</code></td><td><code>organizer_add</code></td></tr>
+            <tr><td>Edit</td><td><code>/organizers/&lt;int:pk&gt;/edit/</code></td><td><code>organizer_edit</code></td><td><code>organizer_edit</code></td></tr>
+            <tr><td>Delete</td><td><code>/organizers/&lt;int:pk&gt;/delete/</code></td><td><code>organizer_delete</code></td><td><code>organizer_delete</code></td></tr>
+        </tbody>
+    </table>
+    <p>The list view shows all organizers ordered by organizer_id with columns for ID, Name, Phone, and Email. The phone and email fields display a dash (&ndash;) when not provided, as they are optional (nullable) fields.</p>
+
+    <!-- 6.4 Event Categories -->
+    <h2 id="sec6-4">6.4 Event Categories Module</h2>
+    <p>Manages event classification categories with fields: category_id and category_name.</p>
+    <table>
+        <thead>
+            <tr><th>Operation</th><th>URL Pattern</th><th>View Function</th><th>URL Name</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>List</td><td><code>/categories/</code></td><td><code>category_list</code></td><td><code>category_list</code></td></tr>
+            <tr><td>Add</td><td><code>/categories/add/</code></td><td><code>category_add</code></td><td><code>category_add</code></td></tr>
+            <tr><td>Edit</td><td><code>/categories/&lt;int:pk&gt;/edit/</code></td><td><code>category_edit</code></td><td><code>category_edit</code></td></tr>
+            <tr><td>Delete</td><td><code>/categories/&lt;int:pk&gt;/delete/</code></td><td><code>category_delete</code></td><td><code>category_delete</code></td></tr>
+        </tbody>
+    </table>
+    <p>This is the simplest entity module with only two columns (ID and Category Name) in the list view. Categories include Technical, Cultural, Sports, and Workshop.</p>
+
+    <!-- 6.5 Events -->
+    <h2 id="sec6-5">6.5 Events Module</h2>
+    <p>Manages event records with fields: event_id, event_name, event_date, venue, event_fee, category_id (FK), and organizer_id (FK).</p>
+    <table>
+        <thead>
+            <tr><th>Operation</th><th>URL Pattern</th><th>View Function</th><th>URL Name</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>List</td><td><code>/events/</code></td><td><code>event_list</code></td><td><code>event_list</code></td></tr>
+            <tr><td>Add</td><td><code>/events/add/</code></td><td><code>event_add</code></td><td><code>event_add</code></td></tr>
+            <tr><td>Edit</td><td><code>/events/&lt;int:pk&gt;/edit/</code></td><td><code>event_edit</code></td><td><code>event_edit</code></td></tr>
+            <tr><td>Delete</td><td><code>/events/&lt;int:pk&gt;/delete/</code></td><td><code>event_delete</code></td><td><code>event_delete</code></td></tr>
+        </tbody>
+    </table>
+    <p>The list view uses <code>select_related('category', 'organizer')</code> for optimized JOINs, displaying seven columns: ID, Name, Date, Venue, Fee, Category, and Organizer. The add/edit form includes dropdown selectors for the Category and Organizer foreign keys.</p>
+
+    <!-- 6.6 Registrations -->
+    <h2 id="sec6-6">6.6 Registrations Module</h2>
+    <p>Manages event registration records with fields: registration_id, registration_date, status, student_id (FK), and event_id (FK).</p>
+    <table>
+        <thead>
+            <tr><th>Operation</th><th>URL Pattern</th><th>View Function</th><th>URL Name</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>List</td><td><code>/registrations/</code></td><td><code>registration_list</code></td><td><code>registration_list</code></td></tr>
+            <tr><td>Add</td><td><code>/registrations/add/</code></td><td><code>registration_add</code></td><td><code>registration_add</code></td></tr>
+            <tr><td>Edit</td><td><code>/registrations/&lt;int:pk&gt;/edit/</code></td><td><code>registration_edit</code></td><td><code>registration_edit</code></td></tr>
+            <tr><td>Delete</td><td><code>/registrations/&lt;int:pk&gt;/delete/</code></td><td><code>registration_delete</code></td><td><code>registration_delete</code></td></tr>
+        </tbody>
+    </table>
+    <p>The status field uses a dropdown selector with three choices: Confirmed, Pending, and Cancelled. The list view displays the student name and event name by resolving the foreign key relationships.</p>
+
+    <!-- 6.7 Attendance -->
+    <h2 id="sec6-7">6.7 Attendance Module</h2>
+    <p>Tracks attendance for registrations with fields: attendance_id, attendance_status, and registration_id (FK, UNIQUE).</p>
+    <table>
+        <thead>
+            <tr><th>Operation</th><th>URL Pattern</th><th>View Function</th><th>URL Name</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>List</td><td><code>/attendance/</code></td><td><code>attendance_list</code></td><td><code>attendance_list</code></td></tr>
+            <tr><td>Add</td><td><code>/attendance/add/</code></td><td><code>attendance_add</code></td><td><code>attendance_add</code></td></tr>
+            <tr><td>Edit</td><td><code>/attendance/&lt;int:pk&gt;/edit/</code></td><td><code>attendance_edit</code></td><td><code>attendance_edit</code></td></tr>
+            <tr><td>Delete</td><td><code>/attendance/&lt;int:pk&gt;/delete/</code></td><td><code>attendance_delete</code></td><td><code>attendance_delete</code></td></tr>
+        </tbody>
+    </table>
+    <p>The UNIQUE constraint on registration_id enforces the 1:1 relationship between Registration and Attendance. The attendance_status field uses a dropdown with two choices: Present and Absent. The list view additionally shows the associated student and event names through chained <code>select_related</code>.</p>
+
+    <!-- 6.8 Payments -->
+    <h2 id="sec6-8">6.8 Payments Module</h2>
+    <p>Records payment transactions with fields: payment_id, payment_date, amount, payment_mode, and registration_id (FK, UNIQUE).</p>
+    <table>
+        <thead>
+            <tr><th>Operation</th><th>URL Pattern</th><th>View Function</th><th>URL Name</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>List</td><td><code>/payments/</code></td><td><code>payment_list</code></td><td><code>payment_list</code></td></tr>
+            <tr><td>Add</td><td><code>/payments/add/</code></td><td><code>payment_add</code></td><td><code>payment_add</code></td></tr>
+            <tr><td>Edit</td><td><code>/payments/&lt;int:pk&gt;/edit/</code></td><td><code>payment_edit</code></td><td><code>payment_edit</code></td></tr>
+            <tr><td>Delete</td><td><code>/payments/&lt;int:pk&gt;/delete/</code></td><td><code>payment_delete</code></td><td><code>payment_delete</code></td></tr>
+        </tbody>
+    </table>
+    <p>Similar to Attendance, the UNIQUE constraint on registration_id enforces the 1:1 relationship (partial participation on Registration side, since not all registrations require payment). The payment_mode field uses a dropdown with two choices: Online and Cash.</p>
+
+    <!-- 6.9 Certificates -->
+    <h2 id="sec6-9">6.9 Certificates Module</h2>
+    <p>Manages certificate issuance with fields: certificate_id, issue_date, student_id (FK), and event_id (FK).</p>
+    <table>
+        <thead>
+            <tr><th>Operation</th><th>URL Pattern</th><th>View Function</th><th>URL Name</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>List</td><td><code>/certificates/</code></td><td><code>certificate_list</code></td><td><code>certificate_list</code></td></tr>
+            <tr><td>Add</td><td><code>/certificates/add/</code></td><td><code>certificate_add</code></td><td><code>certificate_add</code></td></tr>
+            <tr><td>Edit</td><td><code>/certificates/&lt;int:pk&gt;/edit/</code></td><td><code>certificate_edit</code></td><td><code>certificate_edit</code></td></tr>
+            <tr><td>Delete</td><td><code>/certificates/&lt;int:pk&gt;/delete/</code></td><td><code>certificate_delete</code></td><td><code>certificate_delete</code></td></tr>
+        </tbody>
+    </table>
+    <p>The Certificate entity has a 1:N relationship from both Student and Event (a student can receive multiple certificates; an event can have multiple certificates issued). The list view displays four columns: ID, Issue Date, Student, and Event.</p>
+</div>
+
+
+<!-- ================================================================== -->
+<!-- 7. SCREENSHOTS OF OUTPUT                                           -->
+<!-- ================================================================== -->
+<div class="page page-break" id="sec7">
+    <h1>7. Screenshots of Output</h1>
+
+    <p>
+        The following screenshots demonstrate the working application, captured from the browser interface. Each screenshot corresponds to a specific module or functionality of the system.
+    </p>
+
+    <!-- 7.1 Dashboard -->
+    <h3 id="sec7-1">7.1 Dashboard</h3>
+    <div class="screenshot-container">
+        <img src="screenshots/dashboard.png" alt="Dashboard View">
+        <p class="screenshot-caption">Figure 7.1: Dashboard showing summary statistics for all entities, recent events, and recent registrations.</p>
+    </div>
+
+    <!-- 7.2 Student List -->
+    <h3 id="sec7-2">7.2 Student List</h3>
+    <div class="screenshot-container">
+        <img src="screenshots/student_list.png" alt="Student List View">
+        <p class="screenshot-caption">Figure 7.2: Student list view displaying all student records with Edit and Delete actions.</p>
+    </div>
+
+    <!-- 7.3 Add Student Form -->
+    <h3 id="sec7-3">7.3 Add Student Form</h3>
+    <div class="screenshot-container">
+        <img src="screenshots/student_add_form.png" alt="Add Student Form">
+        <p class="screenshot-caption">Figure 7.3: Add Student form with input fields for name, email, phone, department, and year.</p>
+    </div>
+
+    <!-- 7.4 Event List -->
+    <h3 id="sec7-4">7.4 Event List</h3>
+    <div class="screenshot-container">
+        <img src="screenshots/event_list.png" alt="Event List View">
+        <p class="screenshot-caption">Figure 7.4: Event list view showing event details with resolved Category and Organizer foreign keys.</p>
+    </div>
+
+    <!-- 7.5 Add Event Form -->
+    <h3 id="sec7-5">7.5 Add Event Form</h3>
+    <div class="screenshot-container">
+        <img src="screenshots/event_add_form.png" alt="Add Event Form">
+        <p class="screenshot-caption">Figure 7.5: Add Event form with date picker, dropdown selectors for Category and Organizer.</p>
+    </div>
+
+    <!-- 7.6 Category List -->
+    <h3 id="sec7-6">7.6 Category List</h3>
+    <div class="screenshot-container">
+        <img src="screenshots/category_list.png" alt="Category List View">
+        <p class="screenshot-caption">Figure 7.6: Event Category list view showing all classification categories.</p>
+    </div>
+
+    <!-- 7.7 Organizer List -->
+    <h3 id="sec7-7">7.7 Organizer List</h3>
+    <div class="screenshot-container">
+        <img src="screenshots/organizer_list.png" alt="Organizer List View">
+        <p class="screenshot-caption">Figure 7.7: Organizer list view showing all event organizing bodies.</p>
+    </div>
+
+    <!-- 7.8 Registration List -->
+    <h3 id="sec7-8">7.8 Registration List</h3>
+    <div class="screenshot-container">
+        <img src="screenshots/registration_list.png" alt="Registration List View">
+        <p class="screenshot-caption">Figure 7.8: Registration list view with resolved Student and Event references.</p>
+    </div>
+
+    <!-- 7.9 Attendance List -->
+    <h3 id="sec7-9">7.9 Attendance List</h3>
+    <div class="screenshot-container">
+        <img src="screenshots/attendance_list.png" alt="Attendance List View">
+        <p class="screenshot-caption">Figure 7.9: Attendance list view showing attendance status with linked registration, student, and event details.</p>
+    </div>
+
+    <!-- 7.10 Payment List -->
+    <h3 id="sec7-10">7.10 Payment List</h3>
+    <div class="screenshot-container">
+        <img src="screenshots/payment_list.png" alt="Payment List View">
+        <p class="screenshot-caption">Figure 7.10: Payment list view showing payment date, amount, mode, and linked registration.</p>
+    </div>
+
+    <!-- 7.11 Certificate List -->
+    <h3 id="sec7-11">7.11 Certificate List</h3>
+    <div class="screenshot-container">
+        <img src="screenshots/certificate_list.png" alt="Certificate List View">
+        <p class="screenshot-caption">Figure 7.11: Certificate list view showing issue date with resolved Student and Event references.</p>
+    </div>
+
+    <!-- 7.12 Delete Confirmation -->
+    <h3 id="sec7-12">7.12 Delete Confirmation</h3>
+    <div class="screenshot-container">
+        <img src="screenshots/delete_confirmation.png" alt="Delete Confirmation Dialog">
+        <p class="screenshot-caption">Figure 7.12: Delete confirmation page prompting the user to confirm or cancel the deletion of a record.</p>
+    </div>
+</div>
+
+
+<!-- ================================================================== -->
+<!-- 8. CONCLUSION                                                      -->
+<!-- ================================================================== -->
+<div class="page page-break" id="sec8">
+    <h1>8. Conclusion</h1>
+
+    <p>
+        This project successfully demonstrates the end-to-end application of database systems concepts to a real-world problem domain: the management of student event registrations in an academic institution. The following outcomes were achieved:
+    </p>
+
+    <h3>8.1 ER Modeling</h3>
+    <p>
+        A comprehensive Entity-Relationship model was designed with 8 entities (Student, Organizer, Event_Category, Event, Registration, Attendance, Payment, Certificate) and 8 relationships capturing the structural and constraint requirements of the domain. The ER model correctly identifies cardinalities (1:N and 1:1) and participation constraints (total and partial) for each relationship, providing a solid conceptual foundation for the database.
+    </p>
+
+    <h3>8.2 Relational Schema Design</h3>
+    <p>
+        The ER model was systematically mapped to 8 relational schemas following standard mapping algorithms. Each relation has a clearly defined primary key (auto-incrementing surrogate key), and inter-entity relationships are captured through foreign keys with explicitly specified referential actions (ON DELETE CASCADE for mandatory dependencies, ON DELETE SET NULL for optional references).
+    </p>
+
+    <h3>8.3 Normalization</h3>
+    <p>
+        All 8 relations were verified to satisfy Boyce-Codd Normal Form (BCNF). This was achieved by design &mdash; each entity was modeled with a single surrogate primary key and atomic attributes, with no composite keys that could lead to partial dependencies, and no transitive dependencies among non-key attributes. The normalization ensures that the database is free from insertion, deletion, and update anomalies.
+    </p>
+
+    <h3>8.4 Implementation</h3>
+    <p>
+        The database was implemented using SQLite through Django's ORM, which automatically generates the SQL DDL from Python model definitions. The schema includes 8 tables with appropriate column types (INTEGER, VARCHAR, DATE, DECIMAL), NOT NULL constraints, UNIQUE constraints (for 1:1 relationships), and FOREIGN KEY constraints.
+    </p>
+
+    <h3>8.5 Django Web Application</h3>
+    <p>
+        A complete web application was developed using Django 4.2, providing:
+    </p>
+    <ul>
+        <li>33 URL endpoints (1 dashboard + 32 entity CRUD endpoints).</li>
+        <li>33 view functions handling HTTP request-response cycles.</li>
+        <li>8 ModelForm classes for validated data entry with appropriate widgets (date pickers, dropdowns, number inputs).</li>
+        <li>Reusable templates that dynamically render list, form, and delete confirmation views for all entities.</li>
+        <li>Flash messages (using Django's messages framework) for user feedback on CRUD operations.</li>
+        <li>Optimized database queries using <code>select_related()</code> to minimize N+1 query issues.</li>
+    </ul>
+
+    <h3>8.6 Data Integrity</h3>
+    <p>
+        The system enforces data integrity at multiple levels:
+    </p>
+    <ul>
+        <li><strong>Entity integrity:</strong> Primary key constraints on all tables prevent NULL or duplicate identifiers.</li>
+        <li><strong>Referential integrity:</strong> Foreign key constraints ensure that references between tables are valid, with CASCADE and SET NULL behaviors maintaining consistency during deletions.</li>
+        <li><strong>Domain integrity:</strong> Column types (DATE, DECIMAL, VARCHAR with max lengths) and NOT NULL constraints restrict attribute values to valid domains.</li>
+        <li><strong>Application-level validation:</strong> Django ModelForms validate input data before database insertion, providing user-friendly error messages.</li>
+    </ul>
+
+    <p>
+        In summary, this project bridges the gap between theoretical database concepts taught in BCSE302L and their practical application in a functional software system. The Student Event Registration and Management System serves as a comprehensive demonstration of ER modeling, relational design, normalization, SQL, and web-based database application development.
+    </p>
+</div>
+
+
+<!-- ================================================================== -->
+<!-- 9. REFERENCES                                                      -->
+<!-- ================================================================== -->
+<div class="page page-break" id="sec9">
+    <h1>9. References</h1>
+
+    <ol>
+        <li>
+            R. Elmasri and S. B. Navathe, <em>Fundamentals of Database Systems</em>, 7th Edition, Pearson, 2016. ISBN: 978-0133970777.
+        </li>
+        <li>
+            Django Software Foundation, "Django Documentation," Version 4.2. Available: <code>https://docs.djangoproject.com/en/4.2/</code> [Accessed: March 2026].
+        </li>
+        <li>
+            SQLite Consortium, "SQLite Documentation." Available: <code>https://www.sqlite.org/docs.html</code> [Accessed: March 2026].
+        </li>
+        <li>
+            W3Schools, "SQL Tutorial." Available: <code>https://www.w3schools.com/sql/</code> [Accessed: March 2026].
+        </li>
+    </ol>
+</div>
+
+
+<!-- ================================================================== -->
+<!-- 10. COMPLETE IMPLEMENTATION                                        -->
+<!-- ================================================================== -->
+<div class="page page-break" id="sec10">
+    <h1>10. Complete Implementation</h1>
+
+    <p>
+        This section contains the complete source code of all key application files. The code is presented as-is from the project repository.
+    </p>
+
+    <!-- 10.1 models.py -->
+    <h2 id="sec10-1">10.1 models.py</h2>
+    <p>File: <code>events/models.py</code></p>
+    <p>Defines the 8 database entities as Django model classes, mapping to SQLite tables through Django's ORM.</p>
+<pre>
+from django.db import models
+
+
+class Student(models.Model):
+    student_id = models.AutoField(primary_key=True)
+    name = models.CharField(max_length=100)
+    email = models.CharField(max_length=100)
+    phone = models.CharField(max_length=15)
+    department = models.CharField(max_length=50)
+    year = models.IntegerField()
+
+    class Meta:
+        db_table = 'student'
+
+    def __str__(self):
+        return self.name
+
+
+class Organizer(models.Model):
+    organizer_id = models.AutoField(primary_key=True)
+    organizer_name = models.CharField(max_length=100)
+    phone = models.CharField(max_length=15, blank=True, null=True)
+    email = models.CharField(max_length=100, blank=True, null=True)
+
+    class Meta:
+        db_table = 'organizer'
+
+    def __str__(self):
+        return self.organizer_name
+
+
+class EventCategory(models.Model):
+    category_id = models.AutoField(primary_key=True)
+    category_name = models.CharField(max_length=50)
+
+    class Meta:
+        db_table = 'event_category'
+
+    def __str__(self):
+        return self.category_name
+
+
+class Event(models.Model):
+    event_id = models.AutoField(primary_key=True)
+    event_name = models.CharField(max_length=100)
+    event_date = models.DateField()
+    venue = models.CharField(max_length=100)
+    event_fee = models.DecimalField(max_digits=8, decimal_places=2)
+    category = models.ForeignKey(
+        EventCategory, on_delete=models.SET_NULL, null=True, blank=True
+    )
+    organizer = models.ForeignKey(
+        Organizer, on_delete=models.SET_NULL, null=True, blank=True
+    )
+
+    class Meta:
+        db_table = 'event'
+
+    def __str__(self):
+        return self.event_name
+
+
+class Registration(models.Model):
+    registration_id = models.AutoField(primary_key=True)
+    registration_date = models.DateField()
+    status = models.CharField(max_length=20)
+    student = models.ForeignKey(
+        Student, on_delete=models.CASCADE
+    )
+    event = models.ForeignKey(
+        Event, on_delete=models.CASCADE
+    )
+
+    class Meta:
+        db_table = 'registration'
+
+    def __str__(self):
+        return f"REG-{self.registration_id}"
+
+
+class Attendance(models.Model):
+    attendance_id = models.AutoField(primary_key=True)
+    attendance_status = models.CharField(max_length=10)
+    registration = models.OneToOneField(
+        Registration, on_delete=models.CASCADE
+    )
+
+    class Meta:
+        db_table = 'attendance'
+
+    def __str__(self):
+        return f"ATT-{self.attendance_id} ({self.attendance_status})"
+
+
+class Payment(models.Model):
+    payment_id = models.AutoField(primary_key=True)
+    payment_date = models.DateField()
+    amount = models.DecimalField(max_digits=8, decimal_places=2)
+    payment_mode = models.CharField(max_length=20)
+    registration = models.OneToOneField(
+        Registration, on_delete=models.CASCADE
+    )
+
+    class Meta:
+        db_table = 'payment'
+
+    def __str__(self):
+        return f"PAY-{self.payment_id}"
+
+
+class Certificate(models.Model):
+    certificate_id = models.AutoField(primary_key=True)
+    issue_date = models.DateField()
+    student = models.ForeignKey(
+        Student, on_delete=models.CASCADE
+    )
+    event = models.ForeignKey(
+        Event, on_delete=models.CASCADE
+    )
+
+    class Meta:
+        db_table = 'certificate'
+
+    def __str__(self):
+        return f"CERT-{self.certificate_id}"
+</pre>
+
+    <!-- 10.2 forms.py -->
+    <h2 id="sec10-2">10.2 forms.py</h2>
+    <p>File: <code>events/forms.py</code></p>
+    <p>Defines 8 ModelForm classes, one per entity, providing form rendering, widget customization, and input validation.</p>
+<pre>
+from django import forms
+from .models import (
+    Student, Organizer, EventCategory, Event,
+    Registration, Attendance, Payment, Certificate
+)
+
+
+class StudentForm(forms.ModelForm):
+    class Meta:
+        model = Student
+        fields = ['name', 'email', 'phone', 'department', 'year']
+        widgets = {
+            'name': forms.TextInput(attrs={'placeholder': 'e.g. Rahul Kumar'}),
+            'email': forms.EmailInput(attrs={'placeholder': 'e.g. rahul@email.com'}),
+            'phone': forms.TextInput(attrs={'placeholder': 'e.g. 9876543210'}),
+            'department': forms.TextInput(attrs={'placeholder': 'e.g. CSE'}),
+            'year': forms.NumberInput(attrs={'placeholder': 'e.g. 2', 'min': 1, 'max': 5}),
+        }
+
+
+class OrganizerForm(forms.ModelForm):
+    class Meta:
+        model = Organizer
+        fields = ['organizer_name', 'phone', 'email']
+        widgets = {
+            'organizer_name': forms.TextInput(attrs={'placeholder': 'e.g. Tech Club'}),
+            'phone': forms.TextInput(attrs={'placeholder': 'e.g. 9876543210'}),
+            'email': forms.EmailInput(attrs={'placeholder': 'e.g. techclub@vit.ac.in'}),
+        }
+
+
+class EventCategoryForm(forms.ModelForm):
+    class Meta:
+        model = EventCategory
+        fields = ['category_name']
+        widgets = {
+            'category_name': forms.TextInput(attrs={'placeholder': 'e.g. Technical'}),
+        }
+
+
+class EventForm(forms.ModelForm):
+    class Meta:
+        model = Event
+        fields = ['event_name', 'event_date', 'venue', 'event_fee', 'category', 'organizer']
+        widgets = {
+            'event_name': forms.TextInput(attrs={'placeholder': 'e.g. Hackathon 2026'}),
+            'event_date': forms.DateInput(attrs={'type': 'date'}),
+            'venue': forms.TextInput(attrs={'placeholder': 'e.g. Anna Auditorium'}),
+            'event_fee': forms.NumberInput(attrs={'placeholder': 'e.g. 200.00', 'step': '0.01'}),
+        }
+
+
+class RegistrationForm(forms.ModelForm):
+    class Meta:
+        model = Registration
+        fields = ['registration_date', 'status', 'student', 'event']
+        widgets = {
+            'registration_date': forms.DateInput(attrs={'type': 'date'}),
+            'status': forms.Select(choices=[
+                ('Confirmed', 'Confirmed'),
+                ('Pending', 'Pending'),
+                ('Cancelled', 'Cancelled'),
+            ]),
+        }
+
+
+class AttendanceForm(forms.ModelForm):
+    class Meta:
+        model = Attendance
+        fields = ['attendance_status', 'registration']
+        widgets = {
+            'attendance_status': forms.Select(choices=[
+                ('Present', 'Present'),
+                ('Absent', 'Absent'),
+            ]),
+        }
+
+
+class PaymentForm(forms.ModelForm):
+    class Meta:
+        model = Payment
+        fields = ['payment_date', 'amount', 'payment_mode', 'registration']
+        widgets = {
+            'payment_date': forms.DateInput(attrs={'type': 'date'}),
+            'amount': forms.NumberInput(attrs={'placeholder': 'e.g. 200.00', 'step': '0.01'}),
+            'payment_mode': forms.Select(choices=[
+                ('Online', 'Online'),
+                ('Cash', 'Cash'),
+            ]),
+        }
+
+
+class CertificateForm(forms.ModelForm):
+    class Meta:
+        model = Certificate
+        fields = ['issue_date', 'student', 'event']
+        widgets = {
+            'issue_date': forms.DateInput(attrs={'type': 'date'}),
+        }
+</pre>
+
+    <!-- 10.3 views.py -->
+    <h2 id="sec10-3">10.3 views.py</h2>
+    <p>File: <code>events/views.py</code></p>
+    <p>Contains 33 view functions: 1 dashboard view + 4 CRUD views per entity (list, add, edit, delete) across 8 entities.</p>
+<pre>
+from django.shortcuts import render, get_object_or_404, redirect
+from django.contrib import messages
+from .models import (
+    Student, Organizer, EventCategory, Event,
+    Registration, Attendance, Payment, Certificate
+)
+from .forms import (
+    StudentForm, OrganizerForm, EventCategoryForm, EventForm,
+    RegistrationForm, AttendanceForm, PaymentForm, CertificateForm
+)
+
+
+# -- DASHBOARD --
+def dashboard(request):
+    return render(request, 'events/dashboard.html', {
+        'student_count': Student.objects.count(),
+        'event_count': Event.objects.count(),
+        'category_count': EventCategory.objects.count(),
+        'organizer_count': Organizer.objects.count(),
+        'registration_count': Registration.objects.count(),
+        'attendance_count': Attendance.objects.count(),
+        'payment_count': Payment.objects.count(),
+        'certificate_count': Certificate.objects.count(),
+        'recent_events': Event.objects.select_related('category', 'organizer').all()[:5],
+        'recent_registrations': Registration.objects.select_related('student', 'event').all()[:5],
+    })
+
+
+# -- STUDENTS --
+def student_list(request):
+    students = Student.objects.all().order_by('student_id')
+    rows = [{'pk': s.pk, 'cells': [s.student_id, s.name, s.email, s.phone,
+             s.department, s.year]} for s in students]
+    return render(request, 'events/list.html', {
+        'title': 'Students', 'icon': 'S',
+        'headers': ['ID', 'Name', 'Email', 'Phone', 'Dept', 'Year'],
+        'rows': rows, 'add_url_name': 'student_add',
+        'edit_url_name': 'student_edit', 'delete_url_name': 'student_delete',
+    })
+
+
+def student_add(request):
+    form = StudentForm(request.POST or None)
+    if form.is_valid():
+        form.save()
+        messages.success(request, 'Student added successfully.')
+        return redirect('student_list')
+    return render(request, 'events/form.html', {
+        'title': 'Add Student', 'form': form, 'back_url_name': 'student_list',
+    })
+
+
+def student_edit(request, pk):
+    student = get_object_or_404(Student, pk=pk)
+    form = StudentForm(request.POST or None, instance=student)
+    if form.is_valid():
+        form.save()
+        messages.success(request, 'Student updated successfully.')
+        return redirect('student_list')
+    return render(request, 'events/form.html', {
+        'title': 'Edit Student', 'form': form, 'back_url_name': 'student_list',
+    })
+
+
+def student_delete(request, pk):
+    student = get_object_or_404(Student, pk=pk)
+    if request.method == 'POST':
+        student.delete()
+        messages.success(request, 'Student deleted.')
+        return redirect('student_list')
+    return render(request, 'events/confirm_delete.html', {
+        'title': 'Delete Student', 'object_name': str(student),
+        'back_url_name': 'student_list',
+    })
+
+
+# -- ORGANIZERS --
+def organizer_list(request):
+    organizers = Organizer.objects.all().order_by('organizer_id')
+    rows = [{'pk': o.pk, 'cells': [o.organizer_id, o.organizer_name,
+             o.phone or '-', o.email or '-']} for o in organizers]
+    return render(request, 'events/list.html', {
+        'title': 'Organizers', 'icon': 'O',
+        'headers': ['ID', 'Name', 'Phone', 'Email'],
+        'rows': rows, 'add_url_name': 'organizer_add',
+        'edit_url_name': 'organizer_edit', 'delete_url_name': 'organizer_delete',
+    })
+
+
+def organizer_add(request):
+    form = OrganizerForm(request.POST or None)
+    if form.is_valid():
+        form.save()
+        messages.success(request, 'Organizer added successfully.')
+        return redirect('organizer_list')
+    return render(request, 'events/form.html', {
+        'title': 'Add Organizer', 'form': form, 'back_url_name': 'organizer_list',
+    })
+
+
+def organizer_edit(request, pk):
+    organizer = get_object_or_404(Organizer, pk=pk)
+    form = OrganizerForm(request.POST or None, instance=organizer)
+    if form.is_valid():
+        form.save()
+        messages.success(request, 'Organizer updated successfully.')
+        return redirect('organizer_list')
+    return render(request, 'events/form.html', {
+        'title': 'Edit Organizer', 'form': form, 'back_url_name': 'organizer_list',
+    })
+
+
+def organizer_delete(request, pk):
+    organizer = get_object_or_404(Organizer, pk=pk)
+    if request.method == 'POST':
+        organizer.delete()
+        messages.success(request, 'Organizer deleted.')
+        return redirect('organizer_list')
+    return render(request, 'events/confirm_delete.html', {
+        'title': 'Delete Organizer', 'object_name': str(organizer),
+        'back_url_name': 'organizer_list',
+    })
+
+
+# -- EVENT CATEGORIES --
+def category_list(request):
+    categories = EventCategory.objects.all().order_by('category_id')
+    rows = [{'pk': c.pk, 'cells': [c.category_id, c.category_name]}
+            for c in categories]
+    return render(request, 'events/list.html', {
+        'title': 'Event Categories', 'icon': 'C',
+        'headers': ['ID', 'Category Name'],
+        'rows': rows, 'add_url_name': 'category_add',
+        'edit_url_name': 'category_edit', 'delete_url_name': 'category_delete',
+    })
+
+
+def category_add(request):
+    form = EventCategoryForm(request.POST or None)
+    if form.is_valid():
+        form.save()
+        messages.success(request, 'Category added successfully.')
+        return redirect('category_list')
+    return render(request, 'events/form.html', {
+        'title': 'Add Category', 'form': form, 'back_url_name': 'category_list',
+    })
+
+
+def category_edit(request, pk):
+    category = get_object_or_404(EventCategory, pk=pk)
+    form = EventCategoryForm(request.POST or None, instance=category)
+    if form.is_valid():
+        form.save()
+        messages.success(request, 'Category updated successfully.')
+        return redirect('category_list')
+    return render(request, 'events/form.html', {
+        'title': 'Edit Category', 'form': form, 'back_url_name': 'category_list',
+    })
+
+
+def category_delete(request, pk):
+    category = get_object_or_404(EventCategory, pk=pk)
+    if request.method == 'POST':
+        category.delete()
+        messages.success(request, 'Category deleted.')
+        return redirect('category_list')
+    return render(request, 'events/confirm_delete.html', {
+        'title': 'Delete Category', 'object_name': str(category),
+        'back_url_name': 'category_list',
+    })
+
+
+# -- EVENTS --
+def event_list(request):
+    events = Event.objects.select_related('category', 'organizer').all().order_by('event_id')
+    rows = [
+        {'pk': e.pk, 'cells': [
+            e.event_id, e.event_name, str(e.event_date),
+            e.venue, f"{e.event_fee}",
+            str(e.category) if e.category else '-',
+            str(e.organizer) if e.organizer else '-',
+        ]}
+        for e in events
+    ]
+    return render(request, 'events/list.html', {
+        'title': 'Events', 'icon': 'E',
+        'headers': ['ID', 'Name', 'Date', 'Venue', 'Fee', 'Category', 'Organizer'],
+        'rows': rows, 'add_url_name': 'event_add',
+        'edit_url_name': 'event_edit', 'delete_url_name': 'event_delete',
+    })
+
+
+def event_add(request):
+    form = EventForm(request.POST or None)
+    if form.is_valid():
+        form.save()
+        messages.success(request, 'Event added successfully.')
+        return redirect('event_list')
+    return render(request, 'events/form.html', {
+        'title': 'Add Event', 'form': form, 'back_url_name': 'event_list',
+    })
+
+
+def event_edit(request, pk):
+    event = get_object_or_404(Event, pk=pk)
+    form = EventForm(request.POST or None, instance=event)
+    if form.is_valid():
+        form.save()
+        messages.success(request, 'Event updated successfully.')
+        return redirect('event_list')
+    return render(request, 'events/form.html', {
+        'title': 'Edit Event', 'form': form, 'back_url_name': 'event_list',
+    })
+
+
+def event_delete(request, pk):
+    event = get_object_or_404(Event, pk=pk)
+    if request.method == 'POST':
+        event.delete()
+        messages.success(request, 'Event deleted.')
+        return redirect('event_list')
+    return render(request, 'events/confirm_delete.html', {
+        'title': 'Delete Event', 'object_name': str(event),
+        'back_url_name': 'event_list',
+    })
+
+
+# -- REGISTRATIONS --
+def registration_list(request):
+    registrations = Registration.objects.select_related(
+        'student', 'event').all().order_by('registration_id')
+    rows = [
+        {'pk': r.pk, 'cells': [
+            r.registration_id, str(r.registration_date), r.status,
+            str(r.student) if r.student else '-',
+            str(r.event) if r.event else '-',
+        ]}
+        for r in registrations
+    ]
+    return render(request, 'events/list.html', {
+        'title': 'Registrations', 'icon': 'R',
+        'headers': ['ID', 'Date', 'Status', 'Student', 'Event'],
+        'rows': rows, 'add_url_name': 'registration_add',
+        'edit_url_name': 'registration_edit',
+        'delete_url_name': 'registration_delete',
+    })
+
+
+def registration_add(request):
+    form = RegistrationForm(request.POST or None)
+    if form.is_valid():
+        form.save()
+        messages.success(request, 'Registration added successfully.')
+        return redirect('registration_list')
+    return render(request, 'events/form.html', {
+        'title': 'Add Registration', 'form': form,
+        'back_url_name': 'registration_list',
+    })
+
+
+def registration_edit(request, pk):
+    registration = get_object_or_404(Registration, pk=pk)
+    form = RegistrationForm(request.POST or None, instance=registration)
+    if form.is_valid():
+        form.save()
+        messages.success(request, 'Registration updated successfully.')
+        return redirect('registration_list')
+    return render(request, 'events/form.html', {
+        'title': 'Edit Registration', 'form': form,
+        'back_url_name': 'registration_list',
+    })
+
+
+def registration_delete(request, pk):
+    registration = get_object_or_404(Registration, pk=pk)
+    if request.method == 'POST':
+        registration.delete()
+        messages.success(request, 'Registration deleted.')
+        return redirect('registration_list')
+    return render(request, 'events/confirm_delete.html', {
+        'title': 'Delete Registration', 'object_name': str(registration),
+        'back_url_name': 'registration_list',
+    })
+
+
+# -- ATTENDANCE --
+def attendance_list(request):
+    attendances = Attendance.objects.select_related(
+        'registration', 'registration__student',
+        'registration__event').all().order_by('attendance_id')
+    rows = [
+        {'pk': a.pk, 'cells': [
+            a.attendance_id, a.attendance_status,
+            str(a.registration),
+            str(a.registration.student) if a.registration else '-',
+            str(a.registration.event) if a.registration else '-',
+        ]}
+        for a in attendances
+    ]
+    return render(request, 'events/list.html', {
+        'title': 'Attendance', 'icon': 'A',
+        'headers': ['ID', 'Status', 'Registration', 'Student', 'Event'],
+        'rows': rows, 'add_url_name': 'attendance_add',
+        'edit_url_name': 'attendance_edit',
+        'delete_url_name': 'attendance_delete',
+    })
+
+
+def attendance_add(request):
+    form = AttendanceForm(request.POST or None)
+    if form.is_valid():
+        form.save()
+        messages.success(request, 'Attendance recorded successfully.')
+        return redirect('attendance_list')
+    return render(request, 'events/form.html', {
+        'title': 'Mark Attendance', 'form': form,
+        'back_url_name': 'attendance_list',
+    })
+
+
+def attendance_edit(request, pk):
+    attendance = get_object_or_404(Attendance, pk=pk)
+    form = AttendanceForm(request.POST or None, instance=attendance)
+    if form.is_valid():
+        form.save()
+        messages.success(request, 'Attendance updated successfully.')
+        return redirect('attendance_list')
+    return render(request, 'events/form.html', {
+        'title': 'Edit Attendance', 'form': form,
+        'back_url_name': 'attendance_list',
+    })
+
+
+def attendance_delete(request, pk):
+    attendance = get_object_or_404(Attendance, pk=pk)
+    if request.method == 'POST':
+        attendance.delete()
+        messages.success(request, 'Attendance deleted.')
+        return redirect('attendance_list')
+    return render(request, 'events/confirm_delete.html', {
+        'title': 'Delete Attendance', 'object_name': str(attendance),
+        'back_url_name': 'attendance_list',
+    })
+
+
+# -- PAYMENTS --
+def payment_list(request):
+    payments = Payment.objects.select_related(
+        'registration', 'registration__student',
+        'registration__event').all().order_by('payment_id')
+    rows = [
+        {'pk': p.pk, 'cells': [
+            p.payment_id, str(p.payment_date), f"{p.amount}",
+            p.payment_mode, str(p.registration),
+        ]}
+        for p in payments
+    ]
+    return render(request, 'events/list.html', {
+        'title': 'Payments', 'icon': 'P',
+        'headers': ['ID', 'Date', 'Amount', 'Mode', 'Registration'],
+        'rows': rows, 'add_url_name': 'payment_add',
+        'edit_url_name': 'payment_edit',
+        'delete_url_name': 'payment_delete',
+    })
+
+
+def payment_add(request):
+    form = PaymentForm(request.POST or None)
+    if form.is_valid():
+        form.save()
+        messages.success(request, 'Payment recorded successfully.')
+        return redirect('payment_list')
+    return render(request, 'events/form.html', {
+        'title': 'Add Payment', 'form': form,
+        'back_url_name': 'payment_list',
+    })
+
+
+def payment_edit(request, pk):
+    payment = get_object_or_404(Payment, pk=pk)
+    form = PaymentForm(request.POST or None, instance=payment)
+    if form.is_valid():
+        form.save()
+        messages.success(request, 'Payment updated successfully.')
+        return redirect('payment_list')
+    return render(request, 'events/form.html', {
+        'title': 'Edit Payment', 'form': form,
+        'back_url_name': 'payment_list',
+    })
+
+
+def payment_delete(request, pk):
+    payment = get_object_or_404(Payment, pk=pk)
+    if request.method == 'POST':
+        payment.delete()
+        messages.success(request, 'Payment deleted.')
+        return redirect('payment_list')
+    return render(request, 'events/confirm_delete.html', {
+        'title': 'Delete Payment', 'object_name': str(payment),
+        'back_url_name': 'payment_list',
+    })
+
+
+# -- CERTIFICATES --
+def certificate_list(request):
+    certificates = Certificate.objects.select_related(
+        'student', 'event').all().order_by('certificate_id')
+    rows = [
+        {'pk': c.pk, 'cells': [
+            c.certificate_id, str(c.issue_date),
+            str(c.student) if c.student else '-',
+            str(c.event) if c.event else '-',
+        ]}
+        for c in certificates
+    ]
+    return render(request, 'events/list.html', {
+        'title': 'Certificates', 'icon': 'T',
+        'headers': ['ID', 'Issue Date', 'Student', 'Event'],
+        'rows': rows, 'add_url_name': 'certificate_add',
+        'edit_url_name': 'certificate_edit',
+        'delete_url_name': 'certificate_delete',
+    })
+
+
+def certificate_add(request):
+    form = CertificateForm(request.POST or None)
+    if form.is_valid():
+        form.save()
+        messages.success(request, 'Certificate issued successfully.')
+        return redirect('certificate_list')
+    return render(request, 'events/form.html', {
+        'title': 'Issue Certificate', 'form': form,
+        'back_url_name': 'certificate_list',
+    })
+
+
+def certificate_edit(request, pk):
+    certificate = get_object_or_404(Certificate, pk=pk)
+    form = CertificateForm(request.POST or None, instance=certificate)
+    if form.is_valid():
+        form.save()
+        messages.success(request, 'Certificate updated successfully.')
+        return redirect('certificate_list')
+    return render(request, 'events/form.html', {
+        'title': 'Edit Certificate', 'form': form,
+        'back_url_name': 'certificate_list',
+    })
+
+
+def certificate_delete(request, pk):
+    certificate = get_object_or_404(Certificate, pk=pk)
+    if request.method == 'POST':
+        certificate.delete()
+        messages.success(request, 'Certificate deleted.')
+        return redirect('certificate_list')
+    return render(request, 'events/confirm_delete.html', {
+        'title': 'Delete Certificate', 'object_name': str(certificate),
+        'back_url_name': 'certificate_list',
+    })
+</pre>
+
+    <!-- 10.4 urls.py -->
+    <h2 id="sec10-4">10.4 urls.py</h2>
+    <p>File: <code>events/urls.py</code></p>
+    <p>Defines 33 URL patterns mapping HTTP request paths to view functions.</p>
+<pre>
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.dashboard, name='dashboard'),
+
+    # Students
+    path('students/',                    views.student_list,    name='student_list'),
+    path('students/add/',                views.student_add,     name='student_add'),
+    path('students/&lt;int:pk&gt;/edit/',      views.student_edit,    name='student_edit'),
+    path('students/&lt;int:pk&gt;/delete/',    views.student_delete,  name='student_delete'),
+
+    # Organizers
+    path('organizers/',                  views.organizer_list,    name='organizer_list'),
+    path('organizers/add/',              views.organizer_add,     name='organizer_add'),
+    path('organizers/&lt;int:pk&gt;/edit/',    views.organizer_edit,    name='organizer_edit'),
+    path('organizers/&lt;int:pk&gt;/delete/',  views.organizer_delete,  name='organizer_delete'),
+
+    # Event Categories
+    path('categories/',                  views.category_list,    name='category_list'),
+    path('categories/add/',              views.category_add,     name='category_add'),
+    path('categories/&lt;int:pk&gt;/edit/',    views.category_edit,    name='category_edit'),
+    path('categories/&lt;int:pk&gt;/delete/',  views.category_delete,  name='category_delete'),
+
+    # Events
+    path('events/',                      views.event_list,    name='event_list'),
+    path('events/add/',                  views.event_add,     name='event_add'),
+    path('events/&lt;int:pk&gt;/edit/',        views.event_edit,    name='event_edit'),
+    path('events/&lt;int:pk&gt;/delete/',      views.event_delete,  name='event_delete'),
+
+    # Registrations
+    path('registrations/',                    views.registration_list,    name='registration_list'),
+    path('registrations/add/',                views.registration_add,     name='registration_add'),
+    path('registrations/&lt;int:pk&gt;/edit/',      views.registration_edit,    name='registration_edit'),
+    path('registrations/&lt;int:pk&gt;/delete/',    views.registration_delete,  name='registration_delete'),
+
+    # Attendance
+    path('attendance/',                  views.attendance_list,    name='attendance_list'),
+    path('attendance/add/',              views.attendance_add,     name='attendance_add'),
+    path('attendance/&lt;int:pk&gt;/edit/',    views.attendance_edit,    name='attendance_edit'),
+    path('attendance/&lt;int:pk&gt;/delete/',  views.attendance_delete,  name='attendance_delete'),
+
+    # Payments
+    path('payments/',                    views.payment_list,    name='payment_list'),
+    path('payments/add/',                views.payment_add,     name='payment_add'),
+    path('payments/&lt;int:pk&gt;/edit/',      views.payment_edit,    name='payment_edit'),
+    path('payments/&lt;int:pk&gt;/delete/',    views.payment_delete,  name='payment_delete'),
+
+    # Certificates
+    path('certificates/',                    views.certificate_list,    name='certificate_list'),
+    path('certificates/add/',                views.certificate_add,     name='certificate_add'),
+    path('certificates/&lt;int:pk&gt;/edit/',      views.certificate_edit,    name='certificate_edit'),
+    path('certificates/&lt;int:pk&gt;/delete/',    views.certificate_delete,  name='certificate_delete'),
+]
+</pre>
+
+    <!-- 10.5 SQL Schema -->
+    <h2 id="sec10-5">10.5 SQL Schema (schema.sql)</h2>
+    <p>File: <code>schema.sql</code></p>
+    <p>Contains the complete SQL DDL (CREATE TABLE statements) and DML (INSERT statements for sample data).</p>
+<pre>
+-- ============================================================
+-- Student Event Registration and Management System
+-- SQL Schema (DDL) - Table Creation
+-- ============================================================
+
+CREATE TABLE student (
+    student_id      INT PRIMARY KEY AUTO_INCREMENT,
+    name            VARCHAR(100) NOT NULL,
+    email           VARCHAR(100) NOT NULL,
+    phone           VARCHAR(15) NOT NULL,
+    department      VARCHAR(50) NOT NULL,
+    year            INT NOT NULL
+);
+
+CREATE TABLE organizer (
+    organizer_id    INT PRIMARY KEY AUTO_INCREMENT,
+    organizer_name  VARCHAR(100) NOT NULL,
+    phone           VARCHAR(15),
+    email           VARCHAR(100)
+);
+
+CREATE TABLE event_category (
+    category_id     INT PRIMARY KEY AUTO_INCREMENT,
+    category_name   VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE event (
+    event_id        INT PRIMARY KEY AUTO_INCREMENT,
+    event_name      VARCHAR(100) NOT NULL,
+    event_date      DATE NOT NULL,
+    venue           VARCHAR(100) NOT NULL,
+    event_fee       DECIMAL(8,2) NOT NULL,
+    category_id     INT,
+    organizer_id    INT,
+    CONSTRAINT fk_event_category
+        FOREIGN KEY (category_id) REFERENCES event_category(category_id)
+        ON DELETE SET NULL,
+    CONSTRAINT fk_event_organizer
+        FOREIGN KEY (organizer_id) REFERENCES organizer(organizer_id)
+        ON DELETE SET NULL
+);
+
+CREATE TABLE registration (
+    registration_id     INT PRIMARY KEY AUTO_INCREMENT,
+    registration_date   DATE NOT NULL,
+    status              VARCHAR(20) NOT NULL,
+    student_id          INT NOT NULL,
+    event_id            INT NOT NULL,
+    CONSTRAINT fk_reg_student
+        FOREIGN KEY (student_id) REFERENCES student(student_id)
+        ON DELETE CASCADE,
+    CONSTRAINT fk_reg_event
+        FOREIGN KEY (event_id) REFERENCES event(event_id)
+        ON DELETE CASCADE
+);
+
+CREATE TABLE attendance (
+    attendance_id       INT PRIMARY KEY AUTO_INCREMENT,
+    attendance_status   VARCHAR(10) NOT NULL,
+    registration_id     INT NOT NULL UNIQUE,
+    CONSTRAINT fk_att_registration
+        FOREIGN KEY (registration_id) REFERENCES registration(registration_id)
+        ON DELETE CASCADE
+);
+
+CREATE TABLE payment (
+    payment_id      INT PRIMARY KEY AUTO_INCREMENT,
+    payment_date    DATE NOT NULL,
+    amount          DECIMAL(8,2) NOT NULL,
+    payment_mode    VARCHAR(20) NOT NULL,
+    registration_id INT NOT NULL UNIQUE,
+    CONSTRAINT fk_pay_registration
+        FOREIGN KEY (registration_id) REFERENCES registration(registration_id)
+        ON DELETE CASCADE
+);
+
+CREATE TABLE certificate (
+    certificate_id  INT PRIMARY KEY AUTO_INCREMENT,
+    issue_date      DATE NOT NULL,
+    student_id      INT NOT NULL,
+    event_id        INT NOT NULL,
+    CONSTRAINT fk_cert_student
+        FOREIGN KEY (student_id) REFERENCES student(student_id)
+        ON DELETE CASCADE,
+    CONSTRAINT fk_cert_event
+        FOREIGN KEY (event_id) REFERENCES event(event_id)
+        ON DELETE CASCADE
+);
+
+
+-- ============================================================
+-- Sample Data (DML) - INSERT Statements
+-- ============================================================
+
+-- Students
+INSERT INTO student (name, email, phone, department, year)
+    VALUES ('Arun Kumar', 'arun.k@vit.ac.in', '9000000001', 'CSE', 2);
+INSERT INTO student (name, email, phone, department, year)
+    VALUES ('Meena Lakshmi', 'meena.l@vit.ac.in', '9000000002', 'ECE', 3);
+INSERT INTO student (name, email, phone, department, year)
+    VALUES ('Vikram Rao', 'vikram.r@vit.ac.in', '9000000003', 'CSE', 2);
+INSERT INTO student (name, email, phone, department, year)
+    VALUES ('Sneha Iyer', 'sneha.i@vit.ac.in', '9000000004', 'IT', 1);
+INSERT INTO student (name, email, phone, department, year)
+    VALUES ('Rahul Mehta', 'rahul.m@vit.ac.in', '9000000005', 'MECH', 4);
+INSERT INTO student (name, email, phone, department, year)
+    VALUES ('Priya Singh', 'priya.s@vit.ac.in', '9000000006', 'CSE', 3);
+INSERT INTO student (name, email, phone, department, year)
+    VALUES ('Karan Shah', 'karan.sh@vit.ac.in', '9000000007', 'EEE', 2);
+INSERT INTO student (name, email, phone, department, year)
+    VALUES ('Ananya Das', 'ananya.d@vit.ac.in', '9000000008', 'IT', 1);
+INSERT INTO student (name, email, phone, department, year)
+    VALUES ('Rohit Verma', 'rohit.v@vit.ac.in', '9000000009', 'CSE', 3);
+INSERT INTO student (name, email, phone, department, year)
+    VALUES ('Divya Nair', 'divya.n@vit.ac.in', '9000000010', 'ECE', 2);
+
+-- Organizers
+INSERT INTO organizer (organizer_name, phone, email)
+    VALUES ('Tech Club', '9111111001', 'techclub@vit.ac.in');
+INSERT INTO organizer (organizer_name, phone, email)
+    VALUES ('Cultural Committee', '9111111002', 'cultural@vit.ac.in');
+INSERT INTO organizer (organizer_name, phone, email)
+    VALUES ('Sports Council', '9111111003', 'sports@vit.ac.in');
+INSERT INTO organizer (organizer_name, phone, email)
+    VALUES ('IEEE Student Branch', '9111111004', 'ieee@vit.ac.in');
+INSERT INTO organizer (organizer_name, phone, email)
+    VALUES ('ACM Chapter', '9111111005', 'acm@vit.ac.in');
+INSERT INTO organizer (organizer_name, phone, email)
+    VALUES ('Entrepreneurship Cell', '9111111006', 'ecell@vit.ac.in');
+INSERT INTO organizer (organizer_name, phone, email)
+    VALUES ('Coding Club', '9111111007', 'codingclub@vit.ac.in');
+INSERT INTO organizer (organizer_name, phone, email)
+    VALUES ('Music Society', '9111111008', 'music@vit.ac.in');
+INSERT INTO organizer (organizer_name, phone, email)
+    VALUES ('Drama Club', '9111111009', 'drama@vit.ac.in');
+INSERT INTO organizer (organizer_name, phone, email)
+    VALUES ('Robotics Club', '9111111010', 'robotics@vit.ac.in');
+
+-- Event Categories
+INSERT INTO event_category (category_name) VALUES ('Technical');
+INSERT INTO event_category (category_name) VALUES ('Cultural');
+INSERT INTO event_category (category_name) VALUES ('Sports');
+INSERT INTO event_category (category_name) VALUES ('Workshop');
+
+-- Events
+INSERT INTO event (event_name, event_date, venue, event_fee, category_id, organizer_id)
+    VALUES ('Hackathon 2026', '2026-03-15', 'Anna Auditorium', 200.00, 1, 1);
+INSERT INTO event (event_name, event_date, venue, event_fee, category_id, organizer_id)
+    VALUES ('Cultural Fest', '2026-03-20', 'Main Ground', 0.00, 2, 2);
+INSERT INTO event (event_name, event_date, venue, event_fee, category_id, organizer_id)
+    VALUES ('Cricket Tournament', '2026-03-22', 'Sports Complex', 150.00, 3, 3);
+INSERT INTO event (event_name, event_date, venue, event_fee, category_id, organizer_id)
+    VALUES ('AI/ML Workshop', '2026-04-01', 'SJT Seminar Hall', 300.00, 4, 4);
+INSERT INTO event (event_name, event_date, venue, event_fee, category_id, organizer_id)
+    VALUES ('Code Sprint', '2026-04-05', 'TT Lab 1', 100.00, 1, 5);
+INSERT INTO event (event_name, event_date, venue, event_fee, category_id, organizer_id)
+    VALUES ('Startup Pitch', '2026-04-10', 'GDN Auditorium', 0.00, 4, 6);
+INSERT INTO event (event_name, event_date, venue, event_fee, category_id, organizer_id)
+    VALUES ('Web Dev Bootcamp', '2026-04-12', 'TT Lab 3', 250.00, 4, 7);
+INSERT INTO event (event_name, event_date, venue, event_fee, category_id, organizer_id)
+    VALUES ('Music Night', '2026-04-15', 'Open Air Theatre', 50.00, 2, 8);
+INSERT INTO event (event_name, event_date, venue, event_fee, category_id, organizer_id)
+    VALUES ('Drama Festival', '2026-04-18', 'Anna Auditorium', 75.00, 2, 9);
+INSERT INTO event (event_name, event_date, venue, event_fee, category_id, organizer_id)
+    VALUES ('Robo Wars', '2026-04-20', 'Tech Park', 500.00, 1, 10);
+
+-- Registrations
+INSERT INTO registration (registration_date, status, student_id, event_id)
+    VALUES ('2026-03-10', 'Confirmed', 1, 1);
+INSERT INTO registration (registration_date, status, student_id, event_id)
+    VALUES ('2026-03-11', 'Confirmed', 2, 2);
+INSERT INTO registration (registration_date, status, student_id, event_id)
+    VALUES ('2026-03-12', 'Confirmed', 3, 3);
+INSERT INTO registration (registration_date, status, student_id, event_id)
+    VALUES ('2026-03-13', 'Confirmed', 4, 4);
+INSERT INTO registration (registration_date, status, student_id, event_id)
+    VALUES ('2026-03-14', 'Confirmed', 5, 5);
+INSERT INTO registration (registration_date, status, student_id, event_id)
+    VALUES ('2026-03-15', 'Pending', 6, 6);
+INSERT INTO registration (registration_date, status, student_id, event_id)
+    VALUES ('2026-03-16', 'Confirmed', 7, 7);
+INSERT INTO registration (registration_date, status, student_id, event_id)
+    VALUES ('2026-03-17', 'Cancelled', 8, 8);
+INSERT INTO registration (registration_date, status, student_id, event_id)
+    VALUES ('2026-03-18', 'Confirmed', 9, 9);
+INSERT INTO registration (registration_date, status, student_id, event_id)
+    VALUES ('2026-03-19', 'Confirmed', 10, 10);
+
+-- Attendance
+INSERT INTO attendance (attendance_status, registration_id) VALUES ('Present', 1);
+INSERT INTO attendance (attendance_status, registration_id) VALUES ('Present', 2);
+INSERT INTO attendance (attendance_status, registration_id) VALUES ('Absent', 3);
+INSERT INTO attendance (attendance_status, registration_id) VALUES ('Present', 4);
+INSERT INTO attendance (attendance_status, registration_id) VALUES ('Present', 5);
+INSERT INTO attendance (attendance_status, registration_id) VALUES ('Absent', 6);
+INSERT INTO attendance (attendance_status, registration_id) VALUES ('Present', 7);
+INSERT INTO attendance (attendance_status, registration_id) VALUES ('Absent', 8);
+INSERT INTO attendance (attendance_status, registration_id) VALUES ('Present', 9);
+INSERT INTO attendance (attendance_status, registration_id) VALUES ('Present', 10);
+
+-- Payments
+INSERT INTO payment (payment_date, amount, payment_mode, registration_id)
+    VALUES ('2026-03-10', 200.00, 'Online', 1);
+INSERT INTO payment (payment_date, amount, payment_mode, registration_id)
+    VALUES ('2026-03-12', 150.00, 'Cash', 3);
+INSERT INTO payment (payment_date, amount, payment_mode, registration_id)
+    VALUES ('2026-03-13', 300.00, 'Online', 4);
+INSERT INTO payment (payment_date, amount, payment_mode, registration_id)
+    VALUES ('2026-03-14', 100.00, 'Online', 5);
+INSERT INTO payment (payment_date, amount, payment_mode, registration_id)
+    VALUES ('2026-03-16', 250.00, 'Cash', 7);
+INSERT INTO payment (payment_date, amount, payment_mode, registration_id)
+    VALUES ('2026-03-17', 50.00, 'Online', 8);
+INSERT INTO payment (payment_date, amount, payment_mode, registration_id)
+    VALUES ('2026-03-18', 75.00, 'Online', 9);
+INSERT INTO payment (payment_date, amount, payment_mode, registration_id)
+    VALUES ('2026-03-19', 500.00, 'Cash', 10);
+
+-- Certificates
+INSERT INTO certificate (issue_date, student_id, event_id)
+    VALUES ('2026-03-16', 1, 1);
+INSERT INTO certificate (issue_date, student_id, event_id)
+    VALUES ('2026-03-21', 2, 2);
+INSERT INTO certificate (issue_date, student_id, event_id)
+    VALUES ('2026-04-02', 4, 4);
+INSERT INTO certificate (issue_date, student_id, event_id)
+    VALUES ('2026-04-06', 5, 5);
+INSERT INTO certificate (issue_date, student_id, event_id)
+    VALUES ('2026-04-13', 7, 7);
+INSERT INTO certificate (issue_date, student_id, event_id)
+    VALUES ('2026-04-19', 9, 9);
+INSERT INTO certificate (issue_date, student_id, event_id)
+    VALUES ('2026-04-21', 10, 10);
+</pre>
+
+</div>
+
+
+</body>
+</html>
